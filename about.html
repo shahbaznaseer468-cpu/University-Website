@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Shahbaz University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --navy: #0a0e1a;
+  --navy2: #111827;
+  --navy3: #1a2235;
+  --gold: #f0b429;
+  --gold2: #ffd166;
+  --white: #f8fafc;
+  --text: #cbd5e1;
+  --text2: #94a3b8;
+  --border: rgba(255,255,255,0.07);
+  --radius: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--navy); color:var(--white); line-height:1.6; }
+h1,h2,h3,h4 { font-family:'Syne',sans-serif; }
+
+/* Navigation */
+.main-nav { background:var(--navy2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+.nav-container { max-width:1200px; margin:0 auto; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+.logo { display:flex; align-items:center; gap:0.5rem; text-decoration:none; color:var(--gold); font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; }
+.nav-links { display:flex; list-style:none; gap:2rem; align-items:center; }
+.nav-links a { color:var(--text); text-decoration:none; font-weight:500; transition:color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color:var(--gold); }
+.btn-login { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--navy)!important; padding:0.5rem 1rem; border-radius:8px; font-weight:600!important; }
+
+/* Content */
+.container { max-width:1000px; margin:0 auto; padding:3rem 2rem; }
+.page-header { text-align:center; margin-bottom:3rem; }
+.page-header h1 { font-size:3rem; margin-bottom:1rem; background:linear-gradient(135deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.content-card { background:var(--navy2); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; margin-bottom:2rem; }
+.content-card h2 { color:var(--gold); margin-bottom:1rem; }
+.content-card p { margin-bottom:1rem; color:var(--text); }
+
+/* Stats */
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin:2rem 0; }
+.stat-box { text-align:center; padding:1.5rem; background:var(--navy3); border-radius:12px; }
+.stat-box .number { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--gold); }
+.stat-box .label { color:var(--text2); font-size:0.875rem; }
+
+/* Footer */
+.main-footer { background:var(--navy2); border-top:1px solid var(--border); padding:3rem 0 1.5rem; margin-top:4rem; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; max-width:1200px; margin:0 auto 2rem; padding:0 2rem; }
+.footer-col h3, .footer-col h4 { color:var(--gold); margin-bottom:1rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.5rem; }
+.footer-col a { color:var(--text); text-decoration:none; }
+.footer-col a:hover { color:var(--gold); }
+.footer-bottom { text-align:center; padding-top:2rem; border-top:1px solid var(--border); color:var(--text2); max-width:1200px; margin:0 auto; }
+
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .stats-row { grid-template-columns:repeat(2,1fr); }
+  .page-header h1 { font-size:2rem; }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>🎓</span>
+                <span class="uni-name">Shahbaz University</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Portal Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div style="background:var(--navy2);padding:0.75rem 2rem;border-bottom:1px solid var(--border);font-size:14px;">
+        <a href="index.html" style="color:var(--text2);text-decoration:none;">🏠 Home</a>
+        <span style="color:var(--text2);margin:0 0.5rem;">›</span>
+        <span style="color:var(--gold);">About Us</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>About Our University</h1>
+            <p style="color:var(--text2);font-size:1.125rem;">Building futures since 1995</p>
+        </div>
+
+        <div class="content-card">
+            <h2>🎯 Our Mission</h2>
+            <p>To provide world-class education that empowers students to become leaders, innovators, and responsible global citizens. We believe in nurturing talent, fostering creativity, and promoting excellence in all academic and extracurricular endeavors.</p>
+            <p>Shahbaz University has been at the forefront of educational innovation, combining traditional values with modern teaching methodologies to create a learning environment that prepares students for the challenges of tomorrow.</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="number" id="stat-years">29</div>
+                <div class="label">Years of Excellence</div>
+            </div>
+            <div class="stat-box">
+                <div class="number" id="stat-students">2000+</div>
+                <div class="label">Students Enrolled</div>
+            </div>
+            <div class="stat-box">
+                <div class="number" id="stat-faculty">150+</div>
+                <div class="label">Expert Faculty</div>
+            </div>
+            <div class="stat-box">
+                <div class="number" id="stat-alumni">15000+</div>
+                <div class="label">Successful Alumni</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2>🏆 Why Choose Us?</h2>
+            <p><strong>✓ Quality Education:</strong> Our curriculum is designed to meet international standards while remaining relevant to local needs.</p>
+            <p><strong>✓ Modern Facilities:</strong> State-of-the-art laboratories, libraries, and sports facilities to support holistic development.</p>
+            <p><strong>✓ Experienced Faculty:</strong> Learn from the best minds in academia and industry professionals.</p>
+            <p><strong>✓ Career Support:</strong> Dedicated career counseling and placement services to help you achieve your professional goals.</p>
+            <p><strong>✓ Vibrant Campus Life:</strong> Numerous clubs, societies, and events to ensure a well-rounded university experience.</p>
+        </div>
+
+        <div class="content-card">
+            <h2>👨‍💼 Leadership</h2>
+            <p>Under the visionary leadership of our Chancellor and dedicated administration, Shahbaz University continues to grow and evolve. Our leadership team brings decades of experience in education, research, and institutional management.</p>
+            <p>We are committed to maintaining the highest standards of academic integrity and institutional excellence.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="uni-name">Shahbaz University</h3>
+                <p>Excellence in Education</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="academics.html">Programs</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="login.html">Student Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>123 Education Street, Lahore, Pakistan</p>
+                <p>+92 42 12345678</p>
+                <p>info@shahbazuniversity.edu.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shahbaz University. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+// Update stats from database
+const students = JSON.parse(localStorage.getItem('uni_students') || '[]');
+const teachers = JSON.parse(localStorage.getItem('uni_teachers') || '[]');
+document.getElementById('stat-students').textContent = students.length + '+';
+document.getElementById('stat-faculty').textContent = teachers.length + '+';
+    </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - Shahbaz University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --navy: #0a0e1a;
+  --navy2: #111827;
+  --navy3: #1a2235;
+  --gold: #f0b429;
+  --gold2: #ffd166;
+  --teal: #00c9a7;
+  --blue: #4895ef;
+  --purple: #7c3aed;
+  --red: #ff4d6d;
+  --white: #f8fafc;
+  --text: #cbd5e1;
+  --text2: #94a3b8;
+  --border: rgba(255,255,255,0.07);
+  --radius: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--navy); color:var(--white); line-height:1.6; }
+h1,h2,h3,h4 { font-family:'Syne',sans-serif; }
+
+/* Navigation */
+.main-nav { background:var(--navy2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+.nav-container { max-width:1200px; margin:0 auto; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+.logo { display:flex; align-items:center; gap:0.5rem; text-decoration:none; color:var(--gold); font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; }
+.nav-links { display:flex; list-style:none; gap:2rem; align-items:center; }
+.nav-links a { color:var(--text); text-decoration:none; font-weight:500; transition:color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color:var(--gold); }
+.btn-login { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--navy)!important; padding:0.5rem 1rem; border-radius:8px; font-weight:600!important; }
+
+/* Content */
+.container { max-width:1200px; margin:0 auto; padding:3rem 2rem; }
+.page-header { text-align:center; margin-bottom:3rem; }
+.page-header h1 { font-size:3rem; margin-bottom:1rem; background:linear-gradient(135deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+/* Department Cards */
+.dept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; margin-top:2rem; }
+.dept-card { background:var(--navy2); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; transition:all 0.3s; position:relative; overflow:hidden; }
+.dept-card:hover { transform:translateY(-5px); border-color:var(--gold); box-shadow:0 10px 40px rgba(0,0,0,0.3); }
+.dept-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+.dept-card.cs::before { background:linear-gradient(90deg,var(--gold),var(--gold2)); }
+.dept-card.eng::before { background:linear-gradient(90deg,var(--blue),#7ee8fa); }
+.dept-card.med::before { background:linear-gradient(90deg,var(--red),#ff8fab); }
+.dept-card.art::before { background:linear-gradient(90deg,var(--purple),#c4b5fd); }
+.dept-icon { font-size:3rem; margin-bottom:1rem; }
+.dept-card h3 { color:var(--gold); margin-bottom:0.5rem; }
+.dept-card p { color:var(--text2); margin-bottom:1rem; }
+.dept-meta { display:flex; justify-content:space-between; align-items:center; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border); }
+.dept-meta span { font-size:0.875rem; color:var(--text2); }
+
+/* Programs Table */
+.programs-section { margin-top:3rem; }
+.programs-table { width:100%; background:var(--navy2); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:1.5rem; }
+.programs-table table { width:100%; border-collapse:collapse; }
+.programs-table th, .programs-table td { padding:1rem; text-align:left; border-bottom:1px solid var(--border); }
+.programs-table th { background:var(--navy3); font-size:0.75rem; text-transform:uppercase; color:var(--text2); }
+.programs-table tr:hover td { background:rgba(255,255,255,0.02); }
+.badge { display:inline-flex; padding:4px 12px; border-radius:20px; font-size:0.75rem; font-weight:600; }
+.badge-gold { background:rgba(240,180,41,0.15); color:var(--gold); }
+.badge-teal { background:rgba(0,201,167,0.15); color:var(--teal); }
+
+/* Footer */
+.main-footer { background:var(--navy2); border-top:1px solid var(--border); padding:3rem 0 1.5rem; margin-top:4rem; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; max-width:1200px; margin:0 auto 2rem; padding:0 2rem; }
+.footer-col h3, .footer-col h4 { color:var(--gold); margin-bottom:1rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.5rem; }
+.footer-col a { color:var(--text); text-decoration:none; }
+.footer-col a:hover { color:var(--gold); }
+.footer-bottom { text-align:center; padding-top:2rem; border-top:1px solid var(--border); color:var(--text2); max-width:1200px; margin:0 auto; }
+
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .page-header h1 { font-size:2rem; }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>🎓</span>
+                <span class="uni-name">Shahbaz University</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html" class="active">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Portal Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div style="background:var(--navy2);padding:0.75rem 2rem;border-bottom:1px solid var(--border);font-size:14px;">
+        <a href="index.html" style="color:var(--text2);text-decoration:none;">🏠 Home</a>
+        <span style="color:var(--text2);margin:0 0.5rem;">›</span>
+        <span style="color:var(--gold);">Academics</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Academic Programs</h1>
+            <p style="color:var(--text2);font-size:1.125rem;">Discover our world-class departments and programs</p>
+        </div>
+
+        <div class="dept-grid" id="dept-container">
+            <!-- Departments loaded from database -->
+        </div>
+
+        <div class="programs-section">
+            <h2>📚 Available Programs</h2>
+            <div class="programs-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Department</th>
+                            <th>Duration</th>
+                            <th>Level</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>BS Computer Science</strong></td>
+                            <td>Computer Science</td>
+                            <td>4 Years</td>
+                            <td>Undergraduate</td>
+                            <td><span class="badge badge-teal">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BS Software Engineering</strong></td>
+                            <td>Computer Science</td>
+                            <td>4 Years</td>
+                            <td>Undergraduate</td>
+                            <td><span class="badge badge-teal">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BE Mechanical Engineering</strong></td>
+                            <td>Engineering</td>
+                            <td>4 Years</td>
+                            <td>Undergraduate</td>
+                            <td><span class="badge badge-teal">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BE Electrical Engineering</strong></td>
+                            <td>Engineering</td>
+                            <td>4 Years</td>
+                            <td>Undergraduate</td>
+                            <td><span class="badge badge-teal">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MBBS</strong></td>
+                            <td>Medicine</td>
+                            <td>5 Years</td>
+                            <td>Undergraduate</td>
+                            <td><span class="badge badge-gold">Limited Seats</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BBA</strong></td>
+                            <td>Commerce</td>
+                            <td>4 Years</td>
+                            <td>Undergraduate</td>
+                            <td><span class="badge badge-teal">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fine Arts</strong></td>
+                            <td>Arts</td>
+                            <td>4 Years</td>
+                            <td>Undergraduate</td>
+                            <td><span class="badge badge-teal">Open</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Shahbaz University</h3>
+                <p>Excellence in Education</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="academics.html">Programs</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="login.html">Student Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>123 Education Street, Lahore, Pakistan</p>
+                <p>+92 42 12345678</p>
+                <p>info@shahbazuniversity.edu.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shahbaz University. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+// Load departments from database
+const depts = JSON.parse(localStorage.getItem('uni_departments') || '[]');
+const deptClasses = ['cs', 'eng', 'med', 'art', 'com'];
+
+document.getElementById('dept-container').innerHTML = depts.map((d, i) => `
+    <div class="dept-card ${deptClasses[i % deptClasses.length]}">
+        <div class="dept-icon">${d.icon}</div>
+        <h3>${d.name}</h3>
+        <p>${d.desc}</p>
+        <div class="dept-meta">
+            <span>👨‍🏫 Head: ${d.head}</span>
+            <span>👥 ${d.students} Students</span>
+        </div>
+    </div>
+`).join('');
+    </script>
+</body>
+</html>

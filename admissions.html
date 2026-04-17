@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - Shahbaz University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --navy: #0a0e1a;
+  --navy2: #111827;
+  --navy3: #1a2235;
+  --gold: #f0b429;
+  --gold2: #ffd166;
+  --teal: #00c9a7;
+  --white: #f8fafc;
+  --text: #cbd5e1;
+  --text2: #94a3b8;
+  --border: rgba(255,255,255,0.07);
+  --radius: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--navy); color:var(--white); line-height:1.6; }
+h1,h2,h3,h4 { font-family:'Syne',sans-serif; }
+
+/* Navigation */
+.main-nav { background:var(--navy2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+.nav-container { max-width:1200px; margin:0 auto; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+.logo { display:flex; align-items:center; gap:0.5rem; text-decoration:none; color:var(--gold); font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; }
+.nav-links { display:flex; list-style:none; gap:2rem; align-items:center; }
+.nav-links a { color:var(--text); text-decoration:none; font-weight:500; transition:color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color:var(--gold); }
+.btn-login { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--navy)!important; padding:0.5rem 1rem; border-radius:8px; font-weight:600!important; }
+
+/* Content */
+.container { max-width:1000px; margin:0 auto; padding:3rem 2rem; }
+.page-header { text-align:center; margin-bottom:3rem; }
+.page-header h1 { font-size:3rem; margin-bottom:1rem; background:linear-gradient(135deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+/* Steps */
+.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin:2rem 0; }
+.step { background:var(--navy2); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; text-align:center; position:relative; }
+.step-number { width:40px; height:40px; background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--navy); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; margin:0 auto 1rem; font-family:'Syne',sans-serif; }
+.step h3 { color:var(--gold); margin-bottom:0.5rem; font-size:1rem; }
+
+/* Form */
+.form-card { background:var(--navy2); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; max-width:600px; margin:2rem auto; }
+.form-group { margin-bottom:1.5rem; }
+.form-group label { display:block; margin-bottom:0.5rem; color:var(--text2); font-size:0.875rem; }
+.form-input, .form-select { width:100%; padding:0.875rem 1rem; border-radius:8px; background:var(--navy3); border:1px solid var(--border); color:var(--white); font-family:'DM Sans',sans-serif; font-size:1rem; }
+.form-input:focus, .form-select:focus { outline:none; border-color:var(--gold); }
+.btn-primary { width:100%; padding:1rem; border-radius:10px; background:linear-gradient(135deg,var(--gold),var(--gold2)); border:none; color:var(--navy); font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(240,180,41,0.3); }
+
+/* Info Cards */
+.info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; margin-top:3rem; }
+.info-card { background:var(--navy2); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; }
+.info-card h3 { color:var(--gold); margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem; }
+.info-card ul { list-style:none; }
+.info-card li { padding:0.5rem 0; border-bottom:1px solid var(--border); color:var(--text); }
+.info-card li:last-child { border-bottom:none; }
+
+/* Footer */
+.main-footer { background:var(--navy2); border-top:1px solid var(--border); padding:3rem 0 1.5rem; margin-top:4rem; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; max-width:1200px; margin:0 auto 2rem; padding:0 2rem; }
+.footer-col h3, .footer-col h4 { color:var(--gold); margin-bottom:1rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.5rem; }
+.footer-col a { color:var(--text); text-decoration:none; }
+.footer-col a:hover { color:var(--gold); }
+.footer-bottom { text-align:center; padding-top:2rem; border-top:1px solid var(--border); color:var(--text2); max-width:1200px; margin:0 auto; }
+
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .page-header h1 { font-size:2rem; }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>🎓</span>
+                <span class="uni-name">Shahbaz University</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html" class="active">Admissions</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Portal Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div style="background:var(--navy2);padding:0.75rem 2rem;border-bottom:1px solid var(--border);font-size:14px;">
+        <a href="index.html" style="color:var(--text2);text-decoration:none;">🏠 Home</a>
+        <span style="color:var(--text2);margin:0 0.5rem;">›</span>
+        <span style="color:var(--gold);">Admissions</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Join Shahbaz University</h1>
+            <p style="color:var(--text2);font-size:1.125rem;">Your journey to excellence starts here</p>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Apply Online</h3>
+                <p>Fill out the application form with your details</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Submit Documents</h3>
+                <p>Upload required documents and transcripts</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Entry Test</h3>
+                <p>Appear for the entrance examination</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Get Enrolled</h3>
+                <p>Receive admission offer and join us</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h2 style="text-align:center;margin-bottom:1.5rem;color:var(--gold);">📝 Application Form</h2>
+            <form onsubmit="event.preventDefault(); alert('Application submitted! We will contact you soon.');">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-input" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-input" placeholder="+92 300 1234567" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Program</label>
+                    <select class="form-select" required>
+                        <option value="">Choose a program...</option>
+                        <option>BS Computer Science</option>
+                        <option>BS Software Engineering</option>
+                        <option>BE Mechanical Engineering</option>
+                        <option>BE Electrical Engineering</option>
+                        <option>MBBS</option>
+                        <option>BBA</option>
+                        <option>Fine Arts</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Previous Education</label>
+                    <select class="form-select" required>
+                        <option value="">Select level...</option>
+                        <option>High School (Matric)</option>
+                        <option>Intermediate (FSc/A-Level)</option>
+                        <option>Bachelor's Degree</option>
+                        <option>Master's Degree</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Submit Application →</button>
+            </form>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📅 Important Dates</h3>
+                <ul>
+                    <li>Applications Open: January 1, 2024</li>
+                    <li>Deadline: March 31, 2024</li>
+                    <li>Entry Test: April 15, 2024</li>
+                    <li>Results: May 1, 2024</li>
+                    <li>Classes Begin: August 2024</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>📋 Requirements</h3>
+                <ul>
+                    <li>Minimum 60% in last degree</li>
+                    <li>Valid CNIC/B-Form</li>
+                    <li>Passport size photographs</li>
+                    <li>Character certificate</li>
+                    <li>Entry test clearance</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>💰 Fee Structure</h3>
+                <ul>
+                    <li>Admission Fee: PKR 25,000</li>
+                    <li>Semester Fee: PKR 150,000</li>
+                    <li>Examination Fee: PKR 5,000</li>
+                    <li>Library Fee: PKR 3,000</li>
+                    <li>Scholarships Available</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Shahbaz University</h3>
+                <p>Excellence in Education</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="academics.html">Programs</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="login.html">Student Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>123 Education Street, Lahore, Pakistan</p>
+                <p>+92 42 12345678</p>
+                <p>info@shahbazuniversity.edu.pk</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shahbaz University. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

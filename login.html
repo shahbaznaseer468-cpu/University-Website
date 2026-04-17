@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Shahbaz University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --navy: #0a0e1a;
+  --navy2: #111827;
+  --navy3: #1a2235;
+  --gold: #f0b429;
+  --gold2: #ffd166;
+  --red: #ff4d6d;
+  --white: #f8fafc;
+  --text: #cbd5e1;
+  --text2: #94a3b8;
+  --border: rgba(255,255,255,0.07);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--navy); color:var(--white); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+.login-container { width:100%; max-width:420px; padding:20px; }
+.login-box { background:var(--navy2); border:1px solid var(--border); border-radius:24px; padding:48px; box-shadow:0 8px 32px rgba(0,0,0,0.4); }
+.login-logo { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--gold); text-align:center; margin-bottom:4px; }
+.login-sub { color:var(--text2); font-size:13px; text-align:center; margin-bottom:32px; }
+.back-link { display:block; text-align:center; margin-bottom:20px; color:var(--text2); text-decoration:none; }
+.back-link:hover { color:var(--gold); }
+.tabs { display:flex; gap:8px; margin-bottom:28px; }
+.tab { flex:1; padding:10px; border-radius:10px; cursor:pointer; font-family:'Syne',sans-serif; font-size:13px; font-weight:600; border:1px solid var(--border); background:transparent; color:var(--text2); transition:all 0.2s; }
+.tab.active { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+.input { width:100%; padding:14px 16px; border-radius:12px; background:var(--navy3); border:1px solid var(--border); color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; margin-bottom:12px; outline:none; }
+.input:focus { border-color:var(--gold); }
+.hint { font-size:11px; color:var(--text2); margin-bottom:20px; }
+.btn-gold { width:100%; padding:14px; border-radius:12px; background:linear-gradient(135deg,var(--gold),var(--gold2)); border:none; color:var(--navy); font-family:'Syne',sans-serif; font-size:15px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.btn-gold:hover { transform:translateY(-1px); box-shadow:0 4px 20px rgba(240,180,41,0.4); }
+.error { color:var(--red); font-size:13px; margin-top:12px; text-align:center; display:none; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <a href="index.html" class="back-link">← Back to Website</a>
+            <div class="login-logo">🎓 Shahbaz University</div>
+            <div class="login-sub">Management Information System</div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="setRole('admin')">🛡️ Admin</button>
+                <button class="tab" onclick="setRole('teacher')">👩‍🏫 Teacher</button>
+                <button class="tab" onclick="setRole('student')">🎒 Student</button>
+            </div>
+            
+            <input class="input" id="username" type="text" placeholder="Username">
+            <input class="input" id="password" type="password" placeholder="Password">
+            
+            <div class="hint" id="hint">Admin: admin / admin123 | Universal: master2024</div>
+            
+            <button class="btn-gold" onclick="login()">Sign In →</button>
+            <div class="error" id="error">❌ Invalid credentials</div>
+        </div>
+    </div>
+
+    <script>
+let currentRole = 'admin';
+
+function setRole(role) {
+    currentRole = role;
+    document.querySelectorAll('.tab').forEach((t, i) => {
+        t.classList.toggle('active', ['admin','teacher','student'][i] === role);
+    });
+    const hints = {
+        admin: 'Admin: admin / admin123 | Universal: master2024',
+        teacher: 'Teacher: your name / teacher123 | Universal: master2024',
+        student: 'Student: your ID / your first name | Universal: master2024'
+    };
+    document.getElementById('hint').textContent = hints[role];
+}
+
+function login() {
+    const username = document.getElementById('username').value.trim().toLowerCase();
+    const password = document.getElementById('password').value.trim();
+    const error = document.getElementById('error');
+    
+    // Load settings
+    const settings = JSON.parse(localStorage.getItem('uni_settings') || '{}');
+    const passwords = settings.passwords || { admin: 'admin123', universal: 'master2024' };
+    
+    let success = false;
+    let userData = null;
+    
+    if (currentRole === 'admin') {
+        if ((username === 'admin' && password === passwords.admin) || password === passwords.universal) {
+            success = true;
+            userData = { role: 'admin', name: 'Administrator', label: 'System Admin' };
+        }
+    } else if (currentRole === 'teacher') {
+        const teachers = JSON.parse(localStorage.getItem('uni_teachers') || '[]');
+        const teacher = teachers.find(t => t.name.toLowerCase().includes(username));
+        if (teacher && (password === teacher.password || password === passwords.universal)) {
+            success = true;
+            userData = { role: 'teacher', name: teacher.name, label: teacher.subject + ' Teacher', id: teacher.id };
+        }
+    } else if (currentRole === 'student') {
+        const students = JSON.parse(localStorage.getItem('uni_students') || '[]');
+        const student = students.find(s => s.id.toLowerCase() === username || s.name.toLowerCase().replace(/\s+/g,'') === username.replace(/\s+/g,''));
+        if (student && (password === student.password || password === passwords.universal)) {
+            success = true;
+            userData = { role: 'student', name: student.name, label: student.class + ' • ' + student.dept, id: student.id };
+        }
+    }
+    
+    if (success) {
+        // Save session
+        sessionStorage.setItem('uni_session', JSON.stringify(userData));
+        // Redirect to admin dashboard
+        window.location.href = 'admin.html';
+    } else {
+        error.style.display = 'block';
+    }
+}
+
+// Allow Enter key
+document.getElementById('password').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') login();
+});
+    </script>
+</body>
+</html>

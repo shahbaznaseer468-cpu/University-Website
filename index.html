@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahbaz University - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --navy: #0a0e1a;
+  --navy2: #111827;
+  --navy3: #1a2235;
+  --navy4: #243049;
+  --gold: #f0b429;
+  --gold2: #ffd166;
+  --teal: #00c9a7;
+  --teal2: #00e0bc;
+  --red: #ff4d6d;
+  --blue: #4895ef;
+  --purple: #7c3aed;
+  --white: #f8fafc;
+  --text: #cbd5e1;
+  --text2: #94a3b8;
+  --border: rgba(255,255,255,0.07);
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--navy); color:var(--white); line-height:1.6; }
+h1,h2,h3,h4 { font-family:'Syne',sans-serif; }
+
+/* Navigation */
+.main-nav { background:var(--navy2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+.nav-container { max-width:1200px; margin:0 auto; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+.logo { display:flex; align-items:center; gap:0.5rem; text-decoration:none; color:var(--gold); font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; }
+.nav-links { display:flex; list-style:none; gap:2rem; align-items:center; }
+.nav-links a { color:var(--text); text-decoration:none; font-weight:500; transition:color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color:var(--gold); }
+.btn-login { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--navy)!important; padding:0.5rem 1rem; border-radius:8px; font-weight:600!important; }
+
+/* Hero */
+.hero { background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%); padding:6rem 2rem; text-align:center; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background:radial-gradient(circle,rgba(240,180,41,0.1) 0%,transparent 50%); animation:rotate 20s linear infinite; }
+@keyframes rotate { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.hero-content { position:relative; z-index:1; max-width:800px; margin:0 auto; }
+.hero h1 { font-size:3.5rem; margin-bottom:1rem; background:linear-gradient(135deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-desc { font-size:1.25rem; color:var(--text); margin-bottom:2rem; }
+.hero-buttons { display:flex; gap:1rem; justify-content:center; }
+.btn { padding:0.875rem 1.5rem; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600; cursor:pointer; transition:all 0.2s; border:none; text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem; }
+.btn-primary { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--navy); }
+.btn-secondary { background:var(--navy3); border:1px solid var(--border); color:var(--white); }
+.btn:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(240,180,41,0.3); }
+.hero-stats { display:flex; justify-content:center; gap:4rem; margin-top:4rem; position:relative; z-index:1; }
+.stat { text-align:center; }
+.stat-number { display:block; font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--gold); }
+.stat-label { color:var(--text2); font-size:0.875rem; }
+
+/* Sections */
+.container { max-width:1200px; margin:0 auto; padding:0 2rem; }
+section { padding:4rem 0; }
+.announcements-section { background:var(--navy2); }
+.announcements-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; margin:2rem 0; }
+.announce-card { background:var(--navy3); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; border-left:4px solid var(--gold); }
+.announce-card.urgent { border-left-color:var(--red); }
+.announce-card.info { border-left-color:var(--blue); }
+.depts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; margin-top:2rem; }
+.dept-card { background:var(--navy2); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; text-align:center; transition:transform 0.2s; }
+.dept-card:hover { transform:translateY(-4px); border-color:var(--gold); }
+.dept-icon { font-size:3rem; margin-bottom:1rem; display:block; }
+
+/* Footer */
+.main-footer { background:var(--navy2); border-top:1px solid var(--border); padding:3rem 0 1.5rem; margin-top:4rem; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; margin-bottom:2rem; }
+.footer-col h3, .footer-col h4 { color:var(--gold); margin-bottom:1rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.5rem; }
+.footer-col a { color:var(--text); text-decoration:none; }
+.footer-col a:hover { color:var(--gold); }
+.footer-bottom { text-align:center; padding-top:2rem; border-top:1px solid var(--border); color:var(--text2); }
+
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .hero h1 { font-size:2rem; }
+  .hero-stats { flex-direction:column; gap:2rem; }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>🎓</span>
+                <span class="uni-name">Shahbaz University</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Portal Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="uni-name">Shahbaz University</h1>
+            <p class="uni-tagline" style="font-size:1.5rem;color:var(--gold);margin-bottom:1rem;">Excellence in Education</p>
+            <p class="hero-desc">Shaping tomorrow's leaders through quality education, innovation, and excellence since 1995.</p>
+            <div class="hero-buttons">
+                <a href="admissions.html" class="btn btn-primary">Apply Now</a>
+                <a href="about.html" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-number" id="student-count">0</span>
+                <span class="stat-label">Students</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="teacher-count">0</span>
+                <span class="stat-label">Faculty</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="dept-count">0</span>
+                <span class="stat-label">Departments</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Announcements -->
+    <section class="announcements-section">
+        <div class="container">
+            <h2 style="text-align:center;margin-bottom:2rem;">📢 Latest Announcements</h2>
+            <div class="announcements-grid" id="announcements-list">
+                <!-- Filled by JavaScript -->
+            </div>
+            <div style="text-align:center;">
+                <a href="announcements.html" class="btn btn-secondary">View All Announcements</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments -->
+    <section>
+        <div class="container">
+            <h2 style="text-align:center;margin-bottom:2rem;">🏛️ Our Departments</h2>
+            <div class="depts-grid" id="depts-list">
+                <!-- Filled by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="uni-name">Shahbaz University</h3>
+                    <p class="uni-tagline">Excellence in Education</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="academics.html">Programs</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="login.html">Student Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p class="uni-address">123 Education Street, Lahore, Pakistan</p>
+                    <p class="uni-phone">+92 42 12345678</p>
+                    <p class="uni-email">info@shahbazuniversity.edu.pk</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 <span class="uni-name">Shahbaz University</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Data Persistence -->
+    <script>
+// ===== DATABASE SYSTEM (LocalStorage) =====
+const Database = {
+    save: function(key, data) {
+        localStorage.setItem('uni_' + key, JSON.stringify(data));
+    },
+    load: function(key, defaultValue = []) {
+        const data = localStorage.getItem('uni_' + key);
+        return data ? JSON.parse(data) : defaultValue;
+    },
+    init: function() {
+        if (!this.load('initialized')) {
+            // Default Students
+            this.save('students', [
+                {id:'SU-001', name:'Zara Ahmed', class:'12-A', dept:'Computer Science', gpa:3.9, email:'zara@edu.pk', phone:'+92 301 1234567', password:'zara'},
+                {id:'SU-002', name:'Ali Hassan', class:'12-A', dept:'Engineering', gpa:3.7, email:'ali@edu.pk', phone:'+92 302 2345678', password:'ali'},
+                {id:'SU-003', name:'Fatima Malik', class:'11-B', dept:'Medicine', gpa:3.85, email:'fatima@edu.pk', phone:'+92 303 3456789', password:'fatima'}
+            ]);
+            // Default Teachers
+            this.save('teachers', [
+                {id:'T-001', name:'Dr. Shahbaz Khan', subject:'Mathematics', class:'12-A', dept:'Engineering', password:'teacher123'},
+                {id:'T-002', name:'Ms. Nadia Ali', subject:'Computer Science', class:'11-A', dept:'Computer Science', password:'teacher123'}
+            ]);
+            // Default Departments
+            this.save('departments', [
+                {name:'Computer Science', head:'Ms. Nadia Ali', icon:'💻', desc:'Programming, AI, and Software Engineering', students:45},
+                {name:'Engineering', head:'Dr. Shahbaz Khan', icon:'⚙️', desc:'Mechanical, Civil and Electrical Engineering', students:60},
+                {name:'Medicine', head:'Dr. Amna Siddiqui', icon:'🏥', desc:'Pre-medical and Biological Sciences', students:50},
+                {name:'Arts', head:'Mr. Aslam Farooqi', icon:'🎨', desc:'Fine Arts, Literature and Philosophy', students:30}
+            ]);
+            // Default Announcements
+            this.save('announcements', [
+                {id:1, title:'Mid-Term Exams Schedule Released', body:'Mid-term examinations will be held from October 15th to October 22nd.', type:'urgent', date:'2024-10-01'},
+                {id:2, title:'Annual Sports Day 2024', body:'Annual Sports Day is scheduled for November 5th.', type:'general', date:'2024-09-28'},
+                {id:3, title:'New Library Books Available', body:'The university library has received over 500 new books.', type:'info', date:'2024-09-25'}
+            ]);
+            // Default Settings
+            this.save('settings', {
+                name: 'Shahbaz University',
+                address: '123 Education Street, Lahore, Pakistan',
+                phone: '+92 42 12345678',
+                email: 'info@shahbazuniversity.edu.pk',
+                passwords: { admin: 'admin123', teacher: 'teacher123', universal: 'master2024' }
+            });
+            this.save('initialized', true);
+        }
+    }
+};
+
+// Initialize database
+Database.init();
+
+// Load and display data
+function loadPublicData() {
+    const students = Database.load('students', []);
+    const teachers = Database.load('teachers', []);
+    const depts = Database.load('departments', []);
+    const announcements = Database.load('announcements', []);
+    
+    // Update stats
+    document.getElementById('student-count').textContent = students.length + '+';
+    document.getElementById('teacher-count').textContent = teachers.length + '+';
+    document.getElementById('dept-count').textContent = depts.length;
+    
+    // Show departments
+    document.getElementById('depts-list').innerHTML = depts.map(d => `
+        <div class="dept-card">
+            <span class="dept-icon">${d.icon}</span>
+            <h3>${d.name}</h3>
+            <p>${d.desc}</p>
+            <span style="color:var(--gold);font-weight:600;">${d.students} students</span>
+        </div>
+    `).join('');
+    
+    // Show announcements
+    document.getElementById('announcements-list').innerHTML = announcements.slice(0,3).map(a => `
+        <div class="announce-card ${a.type}">
+            <h3>${a.title}</h3>
+            <p>${a.body.substring(0,100)}...</p>
+            <small style="color:var(--text2);">📅 ${a.date}</small>
+        </div>
+    `).join('');
+}
+
+// Load data when page opens
+loadPublicData();
+    </script>
+</body>
+</html>
